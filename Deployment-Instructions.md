@@ -19,5 +19,6 @@ Launching a new CMS instance should only need to be done if there is some sort o
 8. docker cp ./path-to-backups/BACKUP_FILE POSTGRES_CONTAINER_ID:/backups/BACKUP_FILE
 9. docker-compose run postgres restore BACKUP_FILE
 10. docker-compose run django python manage.py migrate
-11. Confirm that server came up correctly
-12. Toggle GoDaddy DNS settings
+11. docker-compose up -d
+12. Confirm that server came up correctly
+13. Toggle GoDaddy DNS settings
