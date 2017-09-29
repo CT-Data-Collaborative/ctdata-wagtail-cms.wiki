@@ -14,8 +14,8 @@ Launching a new CMS instance should only need to be done if there is some sort o
 4. Copy `.env` and `service_credentials.json` files from private git repo into application directory (~/projects/cms/ctdata-wagtail-cms).
 5. Create backup directory at `~/projects/cms/ctdata-wagtail-cms-backups`, cd into it, and `aws s3 sync s3://ctdata-wagtail-cms-backups ./` to pull down backup files
 6. Create and activate docker-machine:
-     `docker-machine create --driver amazonec2 --amazonec2-region us-east-1 --amazonec2-zone a --amazonec2-instance-type t2.medium --amazonec2-root-size 32 --amazonec2-security-group launch-wizard-1 MACHINE-INSTANCE`
-7. docker-machine up -d postgres
+     `docker-machine create --driver amazonec2 --amazonec2-region us-east-1 --amazonec2-zone a --amazonec2-instance-type t2.small --amazonec2-root-size 32 --amazonec2-security-group launch-wizard-1 MACHINE-INSTANCE`
+7. docker-compose up -d postgres
 8. docker cp ./path-to-backups/BACKUP_FILE POSTGRES_CONTAINER_ID:/backups/BACKUP_FILE
 9. docker-compose run postgres restore BACKUP_FILE
 10. docker-compose run django python manage.py migrate
